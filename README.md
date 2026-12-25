@@ -17,7 +17,7 @@ The case is 83 × 75 × 24 mm.
 - **Warns when it was left open,** after five minutes at first. You can choose another time, or none.
 - **Counts the openings,** so a visit is not lost if the receiver was off for a while.
 - **Runs for about a year on one charge.** The battery pack snaps out and charges from a USB charger. [More below](#battery).
-- **Uses the home receiver or LoRaWAN.** It reports to the [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass the readings on to Boodskap, or to a LoRaWAN gateway. You can switch later without opening it.
+- **Uses the home receiver or LoRaWAN.** It reports to the [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass the readings on to [Boodskap](https://boodskap.io), an IoT platform, or to a LoRaWAN gateway. You can switch later without opening it.
 
 ```mermaid
 flowchart LR
