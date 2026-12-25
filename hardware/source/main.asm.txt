@@ -21,7 +21,7 @@ assembly "Door sensor" {
   frame hinge_case = place(origin: [-39 mm + slide * cos(lift), 0, 8 mm + slide * sin(lift)], z: [sin(0 deg - lift), 0, cos(lift)], x: [cos(lift), 0, sin(lift)])
   joint pack_in = fixed(hinge_case, pack.hinge, same_way: true)
   joint cover_on = fixed(pack.home, cover.home, same_way: true)
-  frame radio_at = place(origin: [22 mm, 56.2 mm, 2.2 mm], z: [0, 0, 1])
+  frame radio_at = place(origin: [9 mm, 52.6 mm, 2.2 mm], z: [0, 0, 1])
   joint radio_in = fixed(radio_at, radio.foot)
   joint cell_in = fixed(pack.cell_seat, cell.foot)
   joint charger_in = fixed(pack.board_seat, charger.foot)
@@ -32,10 +32,10 @@ assembly "Door sensor" {
   joint pins_pack_in = fixed(cover.contact_seat, pins_pack.foot)
 
   // The switch half lies inside, against the far wall
-  frame switch_at = place(origin: [-14.5 mm, 63.5 mm, 2.2 mm], z: [0, 0, 1])
+  frame switch_at = place(origin: [-15.5 mm, 71.5 mm, 2.2 mm], z: [0, 0, 1])
   joint switch_in = fixed(switch_at, switch.foot)
   // The magnet half is on the door, 5 mm from the case when it is shut
-  frame door_at = place(origin: [-14.5 mm, 87 mm + open, 0], z: [0, 0, 1])
+  frame door_at = place(origin: [-15.5 mm, 95 mm + open, 0], z: [0, 0, 1])
   joint magnet_on = fixed(door_at, magnet.foot)
   // Two risers for a door that lies deeper than its frame, shown beside it
   frame spare_5 = place(origin: [62 mm, 20 mm, 0], z: [0, 0, 1])

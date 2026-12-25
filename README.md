@@ -6,7 +6,7 @@ A battery sensor for a door or window that you can print and build yourself. It 
 |---|---|
 | ![The sensor on a door frame, with the magnet beside it on the door](docs/images/on_the_door.png) | ![The battery pack tipped out of the case](docs/images/pack_out.png) |
 
-The case is 84 × 75 × 24 mm.
+The case is 84 × 83 × 24 mm.
 
 > [!IMPORTANT]
 > This is a proof of concept, meant for a company to take and develop into a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
@@ -41,7 +41,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 ## Parts and cost
 
-About **₹2,270** for one sensor, before delivery. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹2,280** for one sensor, before delivery. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -52,7 +52,8 @@ About **₹2,270** for one sensor, before delivery. Prices were on Indian shops'
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | Resistor 1 kΩ | 2 (est.) |
 | M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
-| About 70 g of PETG or ASA filament | 80 (est.) |
+| Screws for the frame: two 4 mm pan head, two 3.5 mm countersunk | 10 (est.) |
+| About 75 g of PETG or ASA filament | 80 (est.) |
 | Wire, heat-shrink tube, foam and mounting tape, epoxy | 100 (est.) |
 
 ## Printing
@@ -84,6 +85,39 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads a
 
 The door contact has to be closed while its magnet is near. Sellers call this type normally closed (NC) or normally open (NO), so check yours with a meter: it should beep with the magnet beside it, and be silent without.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. It also protects the XIAO against a battery that is plugged in the wrong way round. The pictures of the radio boards are simplified.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+| File in [`hardware/pcb`](hardware/pcb) | For |
+|---|---|
+| `door_sensor.kicad_pro`, `.kicad_sch`, `.kicad_pcb` | Editing in KiCad 9 |
+| `fabrication/door_sensor_gerbers.zip` | The board maker. Order 2 layers, 1.6 mm thick, with a lead-free finish |
+| `fabrication/door_sensor_parts_list.csv`, `door_sensor_placement.csv` | The small parts. The shop's part numbers are left empty, so choose them and check each part's direction in the maker's preview |
+| `fabrication/door_sensor_schematic.pdf`, `door_sensor_assembly_drawing.pdf` | Building and reviewing |
+
+| Socket | What goes in |
+|---|---|
+| BATTERY, JST PH 2-pin | The wires from the case's spring contacts, + and − as marked |
+| DOOR, JST XH 2-pin | The two wires of the door contact, either way round |
+
+1. Solder the small parts, or have the board maker do it, and then the two sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Plus and minus are marked on the XIAO and on the board. Put the XIAO on, with the wires through the two inner holes. Check that they do not touch each other or other pads, solder the 14 pins and then the two wires, and cut them short.
+3. Solder two 1 × 7 pin rows for the LoRa board. Do not plug it on yet: one of the board's screws sits under it.
+4. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Plug the LoRa board on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna. Power it from USB only, without the battery, and load the program.
+6. Take the LoRa board off again. Screw the board to the three small posts in the case with M2 × 5 mm screws. **Longer ones can come through the floor.** Plug the LoRa board back on.
+7. Check the battery wires' polarity with a meter, and plug them in, without USB.
+
+Cut the soldered pins to 2 mm or less, because there is only 2.5 mm under the board. The height of the LoRa board's sockets (8.5 mm) and the thickness of both radio boards (1.2 mm) are our estimates. Measure yours before you order.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -106,20 +140,22 @@ First load the firmware and try everything on the table.
 
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 2. Stick the wired half of the door contact between the small ribs on the floor, with a long side against the far wall. Outside, two short grooves in that wall show where it is.
-3. Solder everything as in the wiring diagram, insulate every joint, and stick in the radio. Coil up the contact's spare cable. Keep the antenna flat along a side wall, away from the battery. Screw on the lid.
+3. Solder everything as in the wiring diagram, insulate every joint, and stick in the radio between the small round posts. With the [circuit board](#circuit-board), use its steps instead of this wiring. Coil up the contact's spare cable. Keep the antenna flat along a side wall, away from the battery. Leave the lid off until the case is on the door frame.
 4. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 5. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover with the three pan head screws.
 6. Put the pack's two tabs into the slots, and press the other end down until it clicks.
 
 ### Fitting it to the door
 
-1. Hold the case on the frame with the two grooves toward the door. The side of the handle is best, or above the door near that side, as in the picture above. Fix it with two screws through the floor behind the pack (4.5 mm holes, 32 mm apart), or with strong mounting tape.
+1. Hold the case on the frame with the two grooves toward the door. The side of the handle is best, or above the door near that side, as in the picture above. Take the pack out and fix the case with **four screws**: two 4 mm pan head screws behind the pack (32 mm apart), and two 3.5 mm countersunk ones at the ends of the other bay (71.6 mm apart). Then screw on the lid. With the two behind the pack alone, a pull at the lid can crack the floor. Strong mounting tape is the other way, but we have not tested how well it holds.
 2. Shut the door. Stick the magnet on the door between the two grooves, with a long side toward the case and about 5 mm from it. If the door lies deeper than the frame, put printed risers under the magnet.
 3. Open and shut the door a few times, and look at the receiver's page.
 
 Sellers state that the contact works up to 15 to 25 mm from its magnet, and the case's wall takes 2 mm of that. A steel door or frame shortens the distance. Move the magnet closer, or put a riser under it.
 
 **If the case does not fit beside the door,** keep the contact outside. Drill through the thin round spot in the case's wall (4.5 mm), bring the cable in there with a cable tie round it on the inside, and stick the contact and its magnet to the frame and the door.
+
+In a simulation of the case in PETG at 40 °C, a pull of 20 N at the lid stayed about 8 times below what breaks it, with all four screws. This is an estimate for one printed part. It does not cover the screws, the wood or a poor print.
 
 ## Setting it up
 
@@ -198,7 +234,7 @@ The sensor does not watch the door while the pack is out, and `count` starts aga
 
 **What to improve**
 
-- One small circuit board with the radio module, the charger and a reed or Hall switch, in place of three boards and a wired contact. It would make the case much smaller and cheaper.
+- The next step after the [circuit board](#circuit-board) here: one board with its own certified radio module, the charger and a reed or Hall switch, in place of three bought boards and a wired contact. It would make the case much smaller and cheaper.
 - Measure the sleep current first, since it decides the battery life. Waking on the contact, in place of looking twice a second, saves some more.
 - A battery and charger with a temperature sensor, and a USB-C socket that works with every cable.
 - A different key in each unit, set at the factory, and encryption on the home link too.
@@ -221,7 +257,7 @@ The sensor does not watch the door while the pack is out, and `count` starts aga
 |---|---|
 | [`firmware/door_sensor`](firmware/door_sensor) | The program. `contact_watch.h` watches the contact and can be used as it is for a gate, a letterbox or a box with a lid. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D model in `source`, and the circuit board in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
