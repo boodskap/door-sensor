@@ -8,6 +8,8 @@ assembly "Door sensor" {
   use charger = part("charger.part")
   use radio = part("radio.part")
   use switch = part("contact.part")
+  use pins_case = part("pins.part", z: 5.4 mm)
+  use pins_pack = part("pins.part", z: 2.8 mm)
   use riser_5 = part("riser.part", h: 5 mm)
   use riser_10 = part("riser.part", h: 10 mm)
   use magnet = part("contact.part")
@@ -23,6 +25,11 @@ assembly "Door sensor" {
   joint radio_in = fixed(radio_at, radio.foot)
   joint cell_in = fixed(pack.cell_seat, cell.foot)
   joint charger_in = fixed(pack.board_seat, charger.foot)
+
+  // The two halves of the battery contacts: springs in the case's tower, flat ones in the pack's cover
+  frame pins_low = place(origin: [-28 mm, 16 mm, 2.1 mm], z: [0, 0, 1])
+  joint pins_case_in = fixed(pins_low, pins_case.foot)
+  joint pins_pack_in = fixed(cover.contact_seat, pins_pack.foot)
 
   // The switch half lies inside, against the far wall
   frame switch_at = place(origin: [-14.5 mm, 63.5 mm, 2.2 mm], z: [0, 0, 1])

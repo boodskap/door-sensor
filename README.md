@@ -31,6 +31,14 @@ flowchart LR
 > [!CAUTION]
 > This is a convenience, not a burglar alarm, and it must not be relied on to keep a child or a pet away from a pool, a balcony or a road. A magnet can fool it, and a message can be late or lost.
 
+## How it fits together
+
+![Cutaway of the door sensor above a door, with its magnet on the door](docs/images/cutaway.png)
+
+![Exploded view of the door sensor with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and wires and screws are left out.
+
 ## Parts and cost
 
 About **₹2,270** for one sensor, before delivery. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
@@ -105,7 +113,7 @@ First load the firmware and try everything on the table.
 
 ### Fitting it to the door
 
-1. Hold the case on the frame, on the side of the handle, with the two grooves toward the door. Fix it with two screws through the floor behind the pack (4.5 mm holes, 32 mm apart), or with strong mounting tape.
+1. Hold the case on the frame with the two grooves toward the door. The side of the handle is best, or above the door near that side, as in the picture above. Fix it with two screws through the floor behind the pack (4.5 mm holes, 32 mm apart), or with strong mounting tape.
 2. Shut the door. Stick the magnet on the door between the two grooves, with a long side toward the case and about 5 mm from it. If the door lies deeper than the frame, put printed risers under the magnet.
 3. Open and shut the door a few times, and look at the receiver's page.
 

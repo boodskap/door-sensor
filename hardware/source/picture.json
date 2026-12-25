@@ -1,0 +1,206 @@
+{
+ "model": "model.json",
+ "out": ".",
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "cell": "lipo",
+  "charger": "board",
+  "radio": "xiao_radio",
+  "switch": "#d9cda8",
+  "magnet": "#d9cda8",
+  "pins_*": "black"
+ },
+ "cutaway": {
+  "hide": [
+   "riser_*"
+  ],
+  "cut": [
+   "case",
+   "lid",
+   "pack",
+   "cover"
+  ],
+  "plane": {
+   "axis": "z",
+   "at": 15,
+   "remove": "+"
+  },
+  "view": [
+   0.0,
+   0.5,
+   1
+  ],
+  "scene": [
+   {
+    "name": "frame",
+    "box": [
+     150,
+     84,
+     18
+    ],
+    "at": [
+     0,
+     34,
+     -9
+    ],
+    "look": "wood"
+   },
+   {
+    "name": "door",
+    "box": [
+     150,
+     50,
+     18
+    ],
+    "at": [
+     0,
+     104,
+     -9
+    ],
+    "look": "#d9b88c"
+   }
+  ],
+  "labels": {
+   "magnet": [
+    "Magnet",
+    "moves with the door",
+    "r"
+   ],
+   "switch": [
+    "Door contact",
+    "feels the magnet",
+    "r"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the message",
+    "l"
+   ],
+   "cell": [
+    "LiPo battery",
+    "in the snap-out pack",
+    "l"
+   ],
+   "charger": [
+    "Charger board",
+    "charges by USB-C",
+    "r"
+   ],
+   "case": [
+    "Printed case",
+    "screwed or taped on"
+   ],
+   "frame": [
+    "Door frame",
+    "stays still",
+    "l"
+   ],
+   "door": [
+    "Door",
+    "opens away from the case",
+    "l"
+   ]
+  }
+ },
+ "exploded": {
+  "rows": [
+   "lid",
+   "pack",
+   [
+    "charger",
+    "cell"
+   ],
+   "pins_pack",
+   "cover",
+   [
+    "radio",
+    "switch",
+    "pins_case"
+   ],
+   "case",
+   [
+    "magnet",
+    "riser_5",
+    "riser_10"
+   ]
+  ],
+  "labels": {
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "pack": [
+    "Battery pack shell",
+    "printed, snaps out"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C"
+   ],
+   "cell": [
+    "LiPo battery",
+    "103450, 1800 mAh",
+    "r"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "switch": [
+    "Door contact",
+    "MC-38, wired half",
+    "r"
+   ],
+   "case": [
+    "Case",
+    "printed"
+   ],
+   "magnet": [
+    "Magnet",
+    "MC-38, other half"
+   ],
+   "riser_5": [
+    "Magnet risers",
+    "printed, only if needed"
+   ],
+   "pins_pack": [
+    "Battery contact",
+    "flat half, in the pack",
+    "l"
+   ],
+   "pins_case": [
+    "Battery contact",
+    "spring half, in the case",
+    "l"
+   ]
+  },
+  "gap": 9,
+  "shift": {
+   "magnet": [
+    -14,
+    -50,
+    0
+   ],
+   "riser_5": [
+    -46,
+    -5,
+    0
+   ],
+   "riser_10": [
+    -22,
+    -5,
+    0
+   ],
+   "cell": [
+    8,
+    0,
+    0
+   ]
+  }
+ }
+}

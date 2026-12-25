@@ -15,5 +15,6 @@ part "Battery pack cover" {
   sketch socket_plan on collar.top { hole = rect(case.contact_l, case.contact_w, center: [-28 mm, 16 mm]) }
   socket = cut(socket_plan)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame contact_seat = place(origin: [-28 mm, 16 mm, 11.1 mm], z: [0, 0, -1])
   frame print_bed = place(plate.bottom, at: [10 mm, -19 mm])
 }
