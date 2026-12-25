@@ -6,7 +6,7 @@ A battery sensor for a door or window that you can print and build yourself. It 
 |---|---|
 | ![The sensor on a door frame, with the magnet beside it on the door](docs/images/on_the_door.png) | ![The battery pack tipped out of the case](docs/images/pack_out.png) |
 
-The case is 83 × 75 × 24 mm.
+The case is 84 × 75 × 24 mm.
 
 > [!IMPORTANT]
 > This is a proof of concept, meant for a company to take and develop into a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
@@ -108,7 +108,7 @@ First load the firmware and try everything on the table.
 2. Stick the wired half of the door contact between the small ribs on the floor, with a long side against the far wall. Outside, two short grooves in that wall show where it is.
 3. Solder everything as in the wiring diagram, insulate every joint, and stick in the radio. Coil up the contact's spare cable. Keep the antenna flat along a side wall, away from the battery. Screw on the lid.
 4. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
-5. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
+5. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover with the three pan head screws.
 6. Put the pack's two tabs into the slots, and press the other end down until it clicks.
 
 ### Fitting it to the door
