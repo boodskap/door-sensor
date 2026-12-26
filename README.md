@@ -8,6 +8,10 @@ A battery sensor for a door or window that you can print and build yourself. It 
 
 The case is 84 × 83 × 24 mm.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept, meant for a company to take and develop into a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
 
@@ -89,9 +93,7 @@ The door contact has to be closed while its magnet is near. Sellers call this ty
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#door-sensor).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. It also protects the XIAO against a battery that is plugged in the wrong way round. The pictures of the radio boards are simplified.
 
